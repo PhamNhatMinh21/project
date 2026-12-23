@@ -1,0 +1,195 @@
+{
+  "evaluation_cohort": {
+    "source": "BRFSS 2021 unseen held-out profiles excluded from DS1/DS2/DS3 training",
+    "total_samples": 20907,
+    "calibration_split_samples": 10470,
+    "validation_split_samples": 10437,
+    "class_counts": {
+      "stage_0_normal": 10000,
+      "stage_1_prediabetes": 4907,
+      "stage_2_diabetes": 6000
+    }
+  },
+  "stage_threshold_calibration": {
+    "score_distributions_by_true_stage": {
+      "Stage_0_Normal": {
+        "count": 10000,
+        "mean": 0.3526,
+        "std": 0.2428,
+        "median": 0.3206,
+        "q25": 0.1316,
+        "q75": 0.555
+      },
+      "Stage_1_Prediabetes": {
+        "count": 4907,
+        "mean": 0.5606,
+        "std": 0.2231,
+        "median": 0.6028,
+        "q25": 0.4065,
+        "q75": 0.7376
+      },
+      "Stage_2_Diabetes": {
+        "count": 6000,
+        "mean": 0.6413,
+        "std": 0.1822,
+        "median": 0.6754,
+        "q25": 0.5378,
+        "q75": 0.7786
+      }
+    },
+    "pairwise_roc_auc_on_val": {
+      "normal_vs_diabetes": 0.8213,
+      "normal_vs_prediabetes": 0.7332,
+      "prediabetes_vs_diabetes": 0.6044,
+      "normal_vs_any_dysglycemia": 0.7824
+    },
+    "legacy_thresholds_on_val": {
+      "stage1_threshold": 0.38,
+      "stage2_threshold": 0.68,
+      "macro_f1_3class": 0.4881,
+      "balanced_accuracy_3class": 0.488,
+      "stage0_normal_specificity": 0.5641,
+      "stage1_prediabetes_exact_recall": 0.4027,
+      "stage1_prediabetes_flagged_moderate_or_high": 0.7707,
+      "stage2_diabetes_exact_recall": 0.4972
+    },
+    "calibrated_thresholds": {
+      "stage1_threshold": 0.42,
+      "stage2_threshold": 0.62
+    },
+    "calibrated_thresholds_on_val": {
+      "stage1_threshold": 0.42,
+      "stage2_threshold": 0.62,
+      "macro_f1_3class": 0.4905,
+      "balanced_accuracy_3class": 0.4974,
+      "stage0_normal_specificity": 0.6124,
+      "stage1_prediabetes_exact_recall": 0.2522,
+      "stage1_prediabetes_flagged_moderate_or_high": 0.7336,
+      "stage2_diabetes_exact_recall": 0.6278
+    },
+    "empirical_finding": "Nhóm tiền đái tháo đường (DIABETE4=4.0) có phân bố xác suất trung gian rõ rệt giữa bình thường (DIABETE4=3.0) và đái tháo đường lâm sàng (DIABETE4=1.0), tuy nhiên vẫn có độ chồng lấp do bộ khảo sát BRFSS không chứa xét nghiệm đường huyết/HbA1c; do đó mức Stage 1 đóng vai trò ngưỡng sàng lọc nguy cơ trung bình cần kiểm tra xét nghiệm khẳng định."
+  },
+  "aggregation_calibration": {
+    "baselines_on_val": {
+      "dl_only": {
+        "params": {
+          "w_dl": 1.0,
+          "w_rule": 0.0,
+          "high_threshold": 0.68,
+          "moderate_threshold": 0.5,
+          "conflict_guard_min": 0.0
+        },
+        "dysglycemia_screening_metrics": {
+          "accuracy": 0.7,
+          "balanced_accuracy": 0.6926,
+          "precision": 0.6618,
+          "recall": 0.868,
+          "specificity": 0.5171,
+          "f1_score": 0.751,
+          "roc_auc": 0.7824
+        },
+        "clinical_diabetes_high_risk_metrics": {
+          "accuracy": 0.7353,
+          "balanced_accuracy": 0.7152,
+          "precision": 0.6554,
+          "recall": 0.633,
+          "specificity": 0.7975,
+          "f1_score": 0.644,
+          "roc_auc": 0.8213
+        },
+        "false_negative_guard_activations": 359
+      },
+      "rule_only": {
+        "params": {
+          "w_dl": 0.0,
+          "w_rule": 1.0,
+          "high_threshold": 0.45,
+          "moderate_threshold": 0.2,
+          "conflict_guard_min": 0.0
+        },
+        "dysglycemia_screening_metrics": {
+          "accuracy": 0.6891,
+          "balanced_accuracy": 0.6829,
+          "precision": 0.6607,
+          "recall": 0.8294,
+          "specificity": 0.5363,
+          "f1_score": 0.7355,
+          "roc_auc": 0.7382
+        },
+        "clinical_diabetes_high_risk_metrics": {
+          "accuracy": 0.7012,
+          "balanced_accuracy": 0.6785,
+          "precision": 0.6094,
+          "recall": 0.5853,
+          "specificity": 0.7717,
+          "f1_score": 0.5971,
+          "roc_auc": 0.763
+        },
+        "false_negative_guard_activations": 359
+      },
+      "legacy_uncalibrated_065_035": {
+        "params": {
+          "w_dl": 0.65,
+          "w_rule": 0.35,
+          "high_threshold": 0.68,
+          "moderate_threshold": 0.4,
+          "conflict_guard_min": 0.55
+        },
+        "dysglycemia_screening_metrics": {
+          "accuracy": 0.6962,
+          "balanced_accuracy": 0.6879,
+          "precision": 0.6548,
+          "recall": 0.8824,
+          "specificity": 0.4935,
+          "f1_score": 0.7517,
+          "roc_auc": 0.7749
+        },
+        "clinical_diabetes_high_risk_metrics": {
+          "accuracy": 0.7207,
+          "balanced_accuracy": 0.69,
+          "precision": 0.6512,
+          "recall": 0.5636,
+          "specificity": 0.8163,
+          "f1_score": 0.6043,
+          "roc_auc": 0.8081
+        },
+        "false_negative_guard_activations": 359
+      }
+    },
+    "calibrated_params": {
+      "w_dl": 0.85,
+      "w_rule": 0.15,
+      "high_threshold": 0.6,
+      "moderate_threshold": 0.4,
+      "conflict_guard_min": 0.5
+    },
+    "calibrated_hybrid_on_val": {
+      "params": {
+        "w_dl": 0.85,
+        "w_rule": 0.15,
+        "high_threshold": 0.6,
+        "moderate_threshold": 0.4,
+        "conflict_guard_min": 0.5
+      },
+      "dysglycemia_screening_metrics": {
+        "accuracy": 0.6962,
+        "balanced_accuracy": 0.6879,
+        "precision": 0.6548,
+        "recall": 0.8824,
+        "specificity": 0.4935,
+        "f1_score": 0.7517,
+        "roc_auc": 0.7807
+      },
+      "clinical_diabetes_high_risk_metrics": {
+        "accuracy": 0.737,
+        "balanced_accuracy": 0.721,
+        "precision": 0.6516,
+        "recall": 0.655,
+        "specificity": 0.7869,
+        "f1_score": 0.6533,
+        "roc_auc": 0.8169
+      },
+      "false_negative_guard_activations": 359
+    }
+  }
+}

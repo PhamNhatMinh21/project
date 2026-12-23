@@ -1,0 +1,27 @@
+# Mobile app
+mobile/
+
+# API Gateway & gateway tests
+server.py
+testing/test_gateway_and_critic.py
+
+# Reference documents & assignment/report PDFs
+tài liệu tham khảo/
+project01.pdf
+project01_vi.pdf
+
+# Secrets & credentials
+graph/Neo4j-*.txt
+Neo4j-*.txt
+.env
+.env.*
+
+# Python / Jupyter / OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
